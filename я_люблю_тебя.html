@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Я люблю тебя Юра Никулин</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #ffe6e6;
+        overflow: hidden;
+        font-family: 'Arial', sans-serif;
+    }
+
+    h1 {
+        font-size: 5em;
+        color: #ff1a75;
+        text-shadow: 2px 2px 10px #ff99cc;
+        position: relative;
+        z-index: 2;
+    }
+
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: #ff4da6;
+        transform: rotate(-45deg);
+        border-radius: 10%;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: inherit;
+        border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+</style>
+</head>
+<body>
+<h1>Я люблю тебя Юра Никулин</h1>
+
+<script>
+    const colors = ['#ff1a75','#ff4da6','#ff66b3','#ff80bf','#ff99cc'];
+    const numHearts = 50; // Количество сердец
+    const radius = 400; // Радиус орбиты
+    const hearts = [];
+
+    for(let i=0;i<numHearts;i++){
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        let size = 10 + Math.random()*30;
+        heart.style.width = heart.style.height = size+'px';
+        heart.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+        document.body.appendChild(heart);
+
+        hearts.push({
+            element: heart,
+            angle: Math.random()*2*Math.PI,
+            speed: 0.01 + Math.random()*0.02,
+            radius: radius + Math.random()*50,
+            size: size,
+            yOffset: 0,
+            ySpeed: 0.2 + Math.random()*0.5
+        });
+    }
+
+    function animate(){
+        const centerX = window.innerWidth/2;
+        const centerY = window.innerHeight/2;
+        hearts.forEach(h => {
+            h.angle += h.speed;
+            h.yOffset -= h.ySpeed;
+            if(h.yOffset < -window.innerHeight/2 - 50){
+                h.yOffset = window.innerHeight/2 + 50;
+            }
+            h.element.style.left = centerX + h.radius*Math.cos(h.angle) - h.size/2 + 'px';
+            h.element.style.top = centerY + h.radius*Math.sin(h.angle) + h.yOffset - h.size/2 + 'px';
+        });
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+</body>
+</html>
